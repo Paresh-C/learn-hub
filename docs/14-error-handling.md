@@ -73,3 +73,35 @@ function ErrorFallback({ error, resetErrorBoundary }: FallbackProps) {
 - Map error codes to translated messages instead of showing backend strings.
 - Log context (route, user id hash, action) but never PII or secrets.
 - Next.js: `error.tsx` (segment) and `global-error.tsx` (root) are the framework's boundaries.
+
+See [loading a saved reading list](../codes/reading-list/README.md) for a fallback that keeps a reader’s saved data available for recovery.
+
+### Example keeping the list open when saving fails
+
+A reader clicks “Mark as finished” while their connection drops. Leave the previously saved state visible, keep the reader on the page, and offer a retry near the affected row.
+
+```ts
+type SaveProgressResult =
+  | { status: 'saved' }
+  | { status: 'failed'; message: string };
+
+export async function saveProgress(id: string, finished: boolean): Promise<SaveProgressResult> {
+  let response: Response;
+  try {
+    response = await fetch(`/api/reading-list/${encodeURIComponent(id)}/progress`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ finished }),
+    });
+  } catch {
+    return { status: 'failed', message: 'We couldn’t reach the reading list. Try again.' };
+  }
+
+  if (!response.ok) {
+    return { status: 'failed', message: 'We couldn’t save your progress. Try again.' };
+  }
+  return { status: 'saved' };
+}
+```
+
+Update the visible progress when the result is `saved`. When it is `failed`, leave the row as it was and show the message next to the button. In a demo API, try a 500 response and then turn off the network. The first reaches the status check and the second reaches the catch block. [Try the saved-list recovery example](../codes/reading-list/README.md).

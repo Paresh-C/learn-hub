@@ -25,3 +25,36 @@
 - Default to Server Components; add `"use client"` only at the leaves that need interactivity.
 - Use `next/image`, `next/font`, `next/link`, and `loading.tsx`, `error.tsx`, `not-found.tsx` boundaries.
 - Anything prefixed `NEXT_PUBLIC_` ships to the browser; keep secrets server-side.
+
+### Example deriving a filtered list during render
+
+In a React app, let the component remember whether the checkbox is selected. Derive which articles to show from that choice and the current props.
+
+```tsx
+import { useState } from 'react';
+
+type Article = { id: string; title: string; finished: boolean };
+
+export function ReadingList({ articles }: { articles: readonly Article[] }) {
+  const [unreadOnly, setUnreadOnly] = useState(false);
+  const visible = unreadOnly ? articles.filter((article) => !article.finished) : articles;
+
+  return (
+    <>
+      <label>
+        <input
+          type="checkbox"
+          checked={unreadOnly}
+          onChange={(event) => setUnreadOnly(event.currentTarget.checked)}
+        />
+        Show unread only
+      </label>
+      <ul>
+        {visible.map((article) => <li key={article.id}>{article.title}</li>)}
+      </ul>
+    </>
+  );
+}
+```
+
+Try passing in a new `articles` array with one item marked finished while the box is checked. The rendered list uses the latest props on the next render. [React's guide to deriving values during render](https://react.dev/learn/you-might-not-need-an-effect).

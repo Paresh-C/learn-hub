@@ -1,4 +1,4 @@
-## 29. VS Code extensions and shortcuts
+## 30. VS Code extensions and shortcuts
 
 **Extensions worth installing** (fewer is better; extensions run with your permissions, so check the publisher and install counts)
 
@@ -63,3 +63,18 @@ Browser extensions: React Developer Tools, Redux DevTools (RTK integrates with i
 | Keyboard shortcuts editor | Ctrl+K Ctrl+S |
 
 **Terminal tools that pair well:** `ripgrep` (`rg`) for fast search, `fzf` for fuzzy finding, `jq` for JSON, `lazygit` for a git TUI, plus git aliases for your common commands.
+
+### Example tracing a filter change in VS Code
+
+Open `codes/reading-filters/reading-filters.mts`. Use **Go to Symbol in Editor** from the Command Palette, pick `parseFilter`, and then use **Find All References**. In the test file you can see which URL values are already covered.
+
+Try this in a scratch copy of the handbook to see workspace settings take effect. Save the snippet as `.vscode/settings.json` in that copy.
+
+```json
+{
+  "files.trimTrailingWhitespace": true,
+  "editor.renderWhitespace": "boundary"
+}
+```
+
+Add spaces at the end of a new source line and save. Check the diff to see the effect before deciding whether the setting belongs in your team's workspace. The Command Palette works even if your key bindings differ. [VS Code workspace settings](https://code.visualstudio.com/docs/configure/settings).

@@ -20,3 +20,22 @@ All of these separate **what the app knows** (model), **what the user sees** (vi
 - **Flux idea:** data flows one way: user event, action or mutation, store update, re-render. This predictability is the main reason RTK works well.
 
 **Take-aways:** React is one-way and view-focused, so you rarely need classic MVC. Keep the view thin, put logic in hooks and pure functions, keep server state in RTK Query, and keep side effects out of components.
+
+### Example tracing a click through a reducer
+
+A reader selects Finished. The view sends an action, the reducer stores the new filter, and the next render derives the visible articles.
+
+```ts
+import { updateReadingView, visibleArticles } from './reading-filters.mts';
+
+const articles = [
+  { id: 'types', title: 'Working with TypeScript', finished: true },
+  { id: 'review', title: 'Giving a useful review', finished: false },
+];
+
+const previous = { filter: 'all' } as const;
+const next = updateReadingView(previous, { type: 'filter/changed', filter: 'finished' });
+console.log(visibleArticles(articles, next.filter).map((article) => article.id));
+```
+
+Save the snippet beside the [reducer](../codes/reading-filters/reading-filters.mts) and run it with Node.js 24. It prints `['types']`. Change the action to `filter/reset` and trace why the view shows both rows again.

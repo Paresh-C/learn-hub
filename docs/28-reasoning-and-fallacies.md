@@ -61,3 +61,14 @@
 - Define terms (what do we mean by fast or scalable?) and ask for numbers.
 - Aim to be less wrong, not to win. Change your mind visibly when the evidence changes; it builds trust.
 - Notice your own biases first; most bugs in reasoning live there.
+
+### Example investigating a tempting explanation
+
+The dashboard got slower on the same day the reading team added search. Someone proposes removing search immediately. Compare two plausible explanations before choosing what to change.
+
+| Hypothesis | What you would expect to see |
+| --- | --- |
+| Search adds a large script to startup | A larger initial JavaScript download on the changed build, even with stubbed APIs |
+| The new API deployment is slow | Longer request waits with the same build and the live staging endpoint |
+
+Say “Let's replay both builds with the same API fixture, then retry with the staging API.” If the bundle sizes are close and only the live request wait changed, shift attention to the request path. Add the measured values and test conditions to the issue so others can challenge the conclusion.

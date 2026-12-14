@@ -41,3 +41,22 @@
 - Remove unused packages (`knip`, `depcheck`). Check size and license before adding a dependency.
 - Do not delete `node_modules` and the lockfile as the first move; it can hide the problem and change many versions at once.
 - In monorepos, watch hoisting and workspace version ranges.
+
+### Example reading a peer dependency conflict
+
+Imagine this abbreviated error in a React 19 app. `@example/reader-widget` is a fictional package used to illustrate the dependency graph.
+
+```text
+Found: react@19.0.0
+Could not resolve dependency:
+peer react@"^18.0.0" from @example/reader-widget@1.4.0
+```
+
+In your project, substitute the actual package name in these diagnostic commands.
+
+```sh
+npm ls react
+npm explain @example/reader-widget
+```
+
+Suppose the widget is a direct dependency and its next release declares support for React 19. Update the widget in a separate branch, inspect the lockfile diff, and run a clean `npm ci`. Open the page containing the widget and test an interaction. If there is no compatible widget release yet, record that constraint before deciding whether to defer the React update or replace the widget. [npm explain documentation](https://docs.npmjs.com/cli/v11/commands/npm-explain/).

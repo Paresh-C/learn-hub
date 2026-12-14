@@ -55,3 +55,14 @@ export const adaptLegacyUser = (u: LegacyUser): User => ({ ...u, username: u.use
 - Search for `remove-by` in CI or a periodic job; review expired items at sprint planning.
 - Do not write tests for throwaway code, but do test the permanent logic around it.
 - **Disposable does not mean sloppy.** It still needs to be correct, typed and readable, because it often outlives its plan.
+
+### Example keeping a migration adapter small
+
+The old endpoint sends `{ article_id: "types", label: "TypeScript", complete: 0 }`. The current view expects `{ id: "types", title: "TypeScript", finished: false }`. Adapt the response at the API boundary, then give the view one shape to read.
+
+```ts
+const articles = responseFromV1.map(fromLegacyArticle);
+const unread = visibleArticles(articles, 'unread');
+```
+
+Put the retirement condition in READ-52. “Remove the v1 adapter once every supported client uses the v2 endpoint and the agreed observation window shows no v1 traffic.” Verify the two progress flags before switching a route to v2. [Read the adapter and its behavior tests](../codes/README.md#javascript-and-typescript).

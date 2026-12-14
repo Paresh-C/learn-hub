@@ -62,3 +62,19 @@
 **Parallel work:** git worktrees let several agents work on separate branches at once; use one agent to write and another session to review. Choose cheaper models for simple tasks and stronger ones for planning and hard debugging.
 
 **Team norms:** agree on an AI usage policy, share the rules file, and review AI-assisted code exactly like any other. A good test: would I be comfortable defending every line in review?
+
+### Example giving an agent a change you can review
+
+```text
+An old reading-list bookmark with ?filter=archived should open the full list.
+
+Read codes/reading-filters/reading-filters.mts and its tests first.
+Show how to reproduce the current behavior before editing. If it already
+falls back to All, report the passing test and leave the parser alone.
+
+If the behavior is broken, update the parser and add a focused regression
+test. Keep supported filters and existing dependencies. Run:
+node --test codes/reading-filters/reading-filters.test.mts
+```
+
+When you review the result, check the exact input in the test. A check for a missing query parameter covers a different case. Run the tests yourself and read the diff to see whether the agent found an already-working path.

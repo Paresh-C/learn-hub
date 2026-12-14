@@ -54,3 +54,46 @@ Tabs.Tab = Tab;
 **Anti-patterns**
 
 - Prop drilling through many layers; one giant context that re-renders everything; derived state in `useState`; index keys on dynamic lists; boolean-prop explosion (`isPrimary isLarge isRounded isOutlined`); premature abstraction; components defined inside components; effects used to sync state that could be derived; copying server data into Redux.
+
+### Example composing a status panel
+
+The reading list needs an empty state and an update error. Both can share a wrapper that receives the content and an optional action.
+
+```tsx
+import type { ReactNode } from 'react';
+
+function ReadingPanel({ title, children, action }: {
+  title: string;
+  children: ReactNode;
+  action?: ReactNode;
+}) {
+  return (
+    <section>
+      <h2>{title}</h2>
+      <p>{children}</p>
+      {action}
+    </section>
+  );
+}
+
+export function SaveFailed({ onRetry }: { onRetry: () => void }) {
+  return (
+    <ReadingPanel
+      title="Couldn't save reading progress"
+      action={<button type="button" onClick={onRetry}>Try again</button>}
+    >
+      Your last saved progress is still available.
+    </ReadingPanel>
+  );
+}
+
+export function EmptyReadingList() {
+  return (
+    <ReadingPanel title="No saved articles yet">
+      Save an article from the catalogue to see it here.
+    </ReadingPanel>
+  );
+}
+```
+
+Try adding a link to the catalogue in the empty state. The caller can supply a link through the same slot that takes a retry button.

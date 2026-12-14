@@ -70,3 +70,30 @@ Implements #77
 - Dependency updates: Renovate (works well with GitLab) or scheduled update MRs.
 - Good `.gitignore`; never commit `.env` or secrets. Use secret detection (GitLab Secret Detection, `gitleaks`).
 - **Hooks:** Husky + lint-staged run ESLint, Prettier and type-check on staged files pre-commit. Keep hooks fast; CI is the real gate.
+
+### Example from issue to merge request
+
+In this example project, issue READ-42 asks for the filter to survive refresh. With a clean working tree, branch from the latest default branch. After editing and running the relevant tests, stage the files named in your MR.
+
+```sh
+git fetch origin
+git switch -c fix/read-42-keep-filter origin/main
+
+# After editing and testing:
+git add src/features/reading-list/reading-filters.ts
+git diff --cached
+git commit -m "fix(reading-list): keep the filter on refresh"
+```
+
+Example MR for a GitLab project whose issue number is 42.
+
+```md
+## Why
+Readers lose the selected filter when they refresh or share the page.
+
+## How to verify
+Open /reading-list?filter=unread, refresh, then open the same URL in a new tab.
+Both tabs should show Unread.
+
+Closes #42
+```

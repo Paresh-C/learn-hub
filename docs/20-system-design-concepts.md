@@ -64,3 +64,20 @@ For frontend design problems, a handy checklist is **RADIO:** Requirements, Arch
 - **Build and delivery:** bundling, code splitting, tree-shaking, CDN, cache busting with content hashes.
 
 **Fallacies of distributed computing (Deutsch):** assuming the network is reliable, latency is zero, bandwidth is infinite, the network is secure, topology never changes, there is one administrator, transport cost is zero, and the network is homogeneous. Design for the opposite.
+
+### Example designing a save that can be retried
+
+A reader selects Finished on a connection that drops before the response comes back. Send the desired value so a second identical request leaves the same state.
+
+```http
+PUT /api/reading-list/types/progress HTTP/1.1
+Host: example.test
+Content-Type: application/json
+Content-Length: 17
+
+{"finished":true}
+```
+
+A successful update returns `204 No Content`. Store one entry per `(owner_id, article_id)` and update its `finished` value. A repeated “set Finished” still leaves it finished. In the runnable example the entry begins unread, and the test checks the final state after two saves. [MDN documentation on PUT](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods/PUT).
+
+There is a separate ordering problem if one tab sends Finished and a second sends Unread. If the product must prevent older tabs from overwriting newer edits, add an entry version and require it to match on write. [Run the retry example](../codes/README.md#run-the-node-examples).

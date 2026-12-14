@@ -30,3 +30,31 @@
 - Files: match the main export (`UserCard.tsx`) or use kebab-case consistently. Pick one in the team and let ESLint enforce it.
 - Booleans: `isLoading`, `hasPermission`, `canEdit`. Collections are plural (`users`), single items singular (`user`).
 - Avoid encodings and abbreviations (`btn`, `usrMgr`) unless they are universal (`id`, `url`, `i18n`).
+
+### Example naming a filter that appears twice
+
+Here the desktop sidebar uses its own label and ID. A mobile drawer can use the same class and a different ID.
+
+```html
+<div class="reading-filter">
+  <label for="sidebar-reading-status">Reading status</label>
+  <select id="sidebar-reading-status">
+    <option value="all">All articles</option>
+    <option value="unread">Unread</option>
+  </select>
+</div>
+```
+
+```css
+.reading-filter {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.reading-filter select:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+```
+
+The class describes what the control does and the ID connects it to the label. Copy the control with the same ID in a scratch page and try clicking the second label. Then fix the ID and check where focus goes. [Open the browser exercise instructions](../codes/README.md#try-the-filter-in-a-browser).

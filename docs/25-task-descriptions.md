@@ -77,3 +77,15 @@ Next: ...
 - Round sensibly (15-minute steps) and be consistent.
 - Keep entries short: one line per task, one extra line only for blockers or results.
 - Match the team's wording and ticket conventions. Ask your lead what level of detail they expect.
+
+### Example pairing an issue with a day-end report
+
+**READ-42 · Keep the reading list usable when a save fails**
+
+A reader can briefly lose their connection after clicking “Mark as finished.” Keep their previous status visible and offer a way to try again.
+
+- [ ] Given a failed save, the previous status stays visible and the row shows a retry message.
+- [ ] Given a successful retry, the row switches to Finished and the message clears.
+- [ ] Keyboard focus stays on a usable control after either attempt.
+
+**End-of-day entry, 1 h 30 min.** “Added the failed-save message and verified that the previous value stays visible (READ-42). Retry success is covered. Waiting on QA to confirm the keyboard flow in the preview.”

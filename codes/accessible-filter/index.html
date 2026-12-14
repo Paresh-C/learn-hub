@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reading list filter</title>
+  <style>
+    body { font: 1rem/1.5 system-ui, sans-serif; margin: 2rem; }
+    main { max-inline-size: 34rem; }
+    .reading-filter { display: flex; flex-wrap: wrap; align-items: baseline; gap: .75rem; }
+    .reading-filter select { font: inherit; }
+    :focus-visible { outline: 3px solid #1858a8; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Reading list</h1>
+    <div class="reading-filter">
+      <label for="reading-status">Show articles</label>
+      <select id="reading-status">
+        <option value="all">All articles</option>
+        <option value="unread">Unread</option>
+        <option value="finished">Finished</option>
+      </select>
+    </div>
+    <p id="result-count" role="status">3 articles shown.</p>
+    <ul id="reading-articles">
+      <li data-status="finished">Working with TypeScript (finished)</li>
+      <li data-status="unread">Giving a useful review (unread)</li>
+      <li data-status="unread">Testing with a keyboard (unread)</li>
+    </ul>
+  </main>
+  <script>
+    const filter = document.querySelector('#reading-status');
+    const count = document.querySelector('#result-count');
+    const articles = document.querySelectorAll('#reading-articles > li');
+
+    function updateView() {
+      let visibleCount = 0;
+      for (const article of articles) {
+        const matches = filter.value === 'all' || article.dataset.status === filter.value;
+        article.hidden = !matches;
+        if (matches) visibleCount += 1;
+      }
+      const articleLabel = visibleCount === 1 ? 'article' : 'articles';
+      count.textContent = `${visibleCount} ${articleLabel} shown.`;
+    }
+
+    filter.addEventListener('change', updateView);
+    updateView();
+  </script>
+</body>
+</html>

@@ -39,3 +39,15 @@
 - Retrospective formats: Start/Stop/Continue, 4Ls (Liked, Learned, Lacked, Longed for), Mad/Sad/Glad. Turn findings into one or two owned actions, not a long list.
 - **Incidents:** detect, mitigate first, communicate, then fix the root cause; hold a **blameless postmortem** (what happened, why, what we change).
 - With your manager: agree on expectations in your first weeks, ask what success looks like at 30, 60, 90 days, and give short written progress updates.
+
+### Example slicing a large story into something usable
+
+The initial story asks for search, filters, sharing, and personalised suggestions on the reading page. For the next review, pick one slice a reader can use all the way through.
+
+> As a reader with many saved articles, I want to open a link to my unread articles so I can resume where I left off.
+
+- **First slice.** Show an Unread filter, carry it in the URL, and verify that it survives refresh.
+- **Acceptance example.** Given a list with two unread articles and one finished article, opening `?filter=unread` shows the two unread articles in their prior order.
+- **Next slice.** Let readers search by title. Discuss suggestions after the team sees how people use the smaller features.
+
+At the demo, ask a colleague to open the link in a second tab. If they expect the share link to reveal their list to someone else, clarify that it shares a filter for the recipient's own list and use that feedback to improve the label.

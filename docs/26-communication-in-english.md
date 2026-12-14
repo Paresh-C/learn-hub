@@ -30,3 +30,11 @@
 | Ask for help | I tried A and B and got this error. Do you have an idea where to look? |
 | Confirm action | I'll update the issue and send a summary today. |
 | Missed it | Sorry, could you repeat the last part? |
+
+### Example rewriting a blocker for an international team
+
+**First draft.** “The reading API is acting up again. Can someone look at it ASAP?”
+
+**Sendable version.** “The staging save request returns 503 when I mark an article as finished. I reproduced it twice on the preview for READ-42. The list still loads. Could the API owner check whether writes are available in staging before tomorrow's demo?”
+
+The second version gives the team an environment, a reproducible action, and a time frame. Try reading it aloud as a standup update. A sentence such as “The list loads, but saving is blocked in staging” works well as the opening line.

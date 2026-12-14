@@ -26,3 +26,35 @@
 - Components should not build URLs or parse raw responses; all of that lives in the API layer.
 - Always render all four states: loading, error, empty, success.
 - Handle race conditions and cancellation (RTK Query does this for you).
+
+### Example invalidating reading progress after a save
+
+This endpoint snippet fits an existing RTK Query setup with the API reducer and middleware registered. The example API exposes one personal list and a progress update. The filter belongs in the URL so a copied link can carry it.
+
+```ts
+import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+
+type Article = { id: string; title: string; finished: boolean };
+
+export const readingApi = createApi({
+  reducerPath: 'readingApi',
+  baseQuery: fetchBaseQuery({ baseUrl: '/api/' }),
+  tagTypes: ['ReadingList'],
+  endpoints: (build) => ({
+    getReadingList: build.query<Article[], void>({
+      query: () => 'reading-list',
+      providesTags: ['ReadingList'],
+    }),
+    setReadingProgress: build.mutation<void, { id: string; finished: boolean }>({
+      query: ({ id, finished }) => ({
+        url: `reading-list/${encodeURIComponent(id)}/progress`,
+        method: 'PUT',
+        body: { finished },
+      }),
+      invalidatesTags: (_result, error) => error ? [] : ['ReadingList'],
+    }),
+  }),
+});
+```
+
+Mount the list, complete an article, and watch the network panel. The successful update invalidates the list and an active subscriber refetches it. Simulate a rejected update to check that the view can report the save failure. [RTK Query automated refetching](https://redux-toolkit.js.org/rtk-query/usage/automated-refetching).
