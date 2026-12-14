@@ -4,7 +4,11 @@
 
 - John Stuart Mill, On Liberty
 
+[Browse the runnable practice examples](./codes/README.md)
+
 **INDEX**
+
+Each chapter includes a worked example.
 
 1. [Joining a codebase: the first month](./docs/1-joining-a-codebase-the-first-month.md)
 2. [Refactor vs Boy Scout Rule in legacy code (and other rules worth knowing)](./docs/2-refactor-vs-boy-scout-rule.md)

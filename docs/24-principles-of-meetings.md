@@ -39,3 +39,15 @@
 - In remote or mixed settings: camera and mute etiquette, use chat for links, and write down decisions because audio is easy to forget.
 
 **Anti-patterns:** meetings without an owner, status meetings that could be a message, too many attendees, one person talking, decisions without writing, recurring meetings that nobody reviews. Review recurring meetings regularly and cancel those that no longer serve a purpose.
+
+### Example agenda and notes for a 25-minute decision
+
+**Invite.** “Decide what the reading page shows after a save fails. Maya owns the decision. Please read READ-42 and try the timeout case before joining.”
+
+| Time | Activity |
+| --- | --- |
+| 5 minutes | QA demonstrates the failure and explains what a reader sees |
+| 12 minutes | Compare keeping the last saved value with showing a pending value |
+| 8 minutes | Pick the behavior and assign implementation and verification |
+
+**Same-day note.** “We’ll keep the last saved value and offer Retry beside the row. Luis will implement the message by Thursday. Priya will verify the timeout and successful retry by Friday. Design will review translated copy in READ-43.”

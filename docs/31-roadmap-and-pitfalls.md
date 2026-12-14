@@ -1,4 +1,4 @@
-## 30. Roadmap and pitfalls
+## 31. Roadmap and pitfalls
 
 **Weeks 1-4: learn and low-risk wins**
 
@@ -7,7 +7,7 @@
 3. Learn the GitLab conventions of your team (closing keywords, labels, milestones, iterations, MR template) and follow them exactly.
 4. Read MR history; ask why things are the way they are.
 5. Start the improvement backlog with evidence. Apply the Boy Scout Rule in files you touch.
-6. Set up your editor (section 29) and, if allowed, your AI workflow with a rules file (section 27).
+6. Set up your editor (section 30) and, if allowed, your AI workflow with a rules file (section 27).
 
 **Months 1-2: guardrails and automation**
 
@@ -41,3 +41,13 @@
 - Staying silent when blocked, or hiding estimate overruns.
 - Shipping AI-generated code you do not understand.
 - Judging the existing code harshly in public; the people who wrote it solved real problems with the information they had.
+
+### Example turning the roadmap into three deliveries
+
+| When | Deliverable | Evidence to bring to review |
+| --- | --- | --- |
+| First week | Restore the saved filter after refresh | An MR with the exact URL and one regression test |
+| First month | Run reading-list tests in the merge-request pipeline | A red job when a known assertion is broken and a green job after restoring it |
+| Next milestone | Switch one route to the new article API shape | A comparison of old and new filter results plus the adapter retirement issue |
+
+Suppose the first MR uncovers a flaky setup step that costs every new hire an afternoon. Move the setup fix into the first month and write down why. The sequence can change as the team learns where it is losing time. [Browse the practice code](../codes/README.md).

@@ -54,3 +54,20 @@ Alternatives considered: TanStack Query, SWR.
 
 - Write comments, identifiers, commit messages and docs in the language the whole team shares (English, see section 26).
 - Document **decisions and gotchas** more than obvious facts. Keep a glossary of domain words.
+
+### Example writing down a behavior people rely on
+
+The API can receive the same save twice after a lost response. Put the reader-facing contract in the feature README and the less obvious reason beside the handler.
+
+```md
+## Saving reading progress
+Send `PUT /api/reading-list/:articleId/progress` with `{"finished":true}`.
+A successful save returns 204. Repeating the same save keeps the same progress value.
+```
+
+```ts
+// Set the requested value so a retry after a lost response keeps the same progress.
+const nextEntry = { ...entry, finished: requestedFinished };
+```
+
+When a reviewer asks whether the rule still holds, give them a runnable check. [See the duplicate-save test](../codes/reading-progress/reading-progress.test.mts).

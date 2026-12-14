@@ -10,3 +10,13 @@
 - Resolve threads yourself only when you addressed them; let the commenter resolve questions.
 - When you disagree, state the trade-off and ask for the reasoning. If stuck, move to a call or chat; escalate decisions to the owner, then write the outcome down.
 - Receiving review: assume good intent, do not take it personally, reply to every comment (Done, or why not), and keep MRs small to make review easier.
+
+### Example comments on a save change
+
+The diff sets the on-screen state to Finished before the save completes. The author's test only covers a successful save.
+
+- **Blocking.** When the server rejects the update, the page still says Finished. Could we restore the previous state and add a test for a failed save?
+- **Question.** What should happen if the reader clicks twice before the first request returns?
+- **Optional.** Could `nextFinished` make the boolean's purpose clearer where we send it to the API?
+
+A useful author reply names the change and its verification. “I now restore the previous value on failure and show a retry message. The new test starts with Unread, rejects the request, and checks that Unread returns.”

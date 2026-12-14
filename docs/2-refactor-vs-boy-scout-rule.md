@@ -47,3 +47,16 @@
 - **Fail fast:** surface errors early and loudly rather than hiding them.
 - **Premature optimization is the root of much evil (Knuth):** measure first.
 - **Bus factor:** if only one person understands something, that is a risk. Share knowledge via docs and pairing.
+
+### Example cleanup while fixing an empty list
+
+The empty-state message is wrong when someone finishes their last unread article. While fixing the copy, you notice a vague local name in the same component.
+
+```diff
+-const list = articles.filter((article) => !article.finished);
+-return list.length === 0;
++const unreadArticles = articles.filter((article) => !article.finished);
++return unreadArticles.length === 0;
+```
+
+This rename preserves behavior and fits in a small cleanup commit. Consolidating the dashboard and reading page around one filter function changes two callers. Give that work its own issue and first capture the order of the results and the behavior of an empty list. [Run the filter checks](../codes/README.md#run-the-node-examples).

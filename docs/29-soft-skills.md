@@ -100,3 +100,11 @@ Technical skill gets you hired; soft skills decide how far you go. They are lear
 4. Give one piece of specific, kind feedback or thanks.
 5. Ask one good question or share one thing you learned.
 6. Close the day with notes and a time report.
+
+### Example renegotiating scope without dropping verification
+
+The day before a demo, the product owner asks to add bulk updates to the reading list. One article at a time already works, and QA has time to verify the retry behavior.
+
+> I can have the one-article flow ready for the demo, including the retry check. Bulk updates need a decision about partial failures when some articles save and others fail. Can we demo the current flow and write that decision into the bulk-update issue tomorrow?
+
+If bulk editing is essential for the demo, ask which existing requirement can move and confirm the revised plan with QA. Update the issue after the conversation so the whole team works from the same scope.

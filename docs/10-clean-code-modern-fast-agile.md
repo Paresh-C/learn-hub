@@ -46,3 +46,20 @@
 **Code smells to recognize**
 
 - God component (does fetching, state, layout and logic), long parameter lists, flag arguments, primitive obsession, shotgun surgery (one change touches 10 files), feature envy, speculative generality, comments that excuse bad code, dumping-ground `utils` files, deep prop drilling, copy-pasted blocks with tiny differences.
+
+### Example giving a business rule a name
+
+A component needs to decide whether to offer “Mark as finished.” This logic treats a missing article and an already finished article the same way.
+
+```ts
+type Progress = { finished: boolean };
+
+function canMarkAsFinished(article: Progress | undefined): boolean {
+  if (article === undefined) {
+    return false;
+  }
+  return !article.finished;
+}
+```
+
+The view can call `canMarkAsFinished(article)` before rendering the action. The click handler still owns the request. When you review this code, check the missing, already finished, and unread cases. A future change to the rule can be tested without mounting the page.

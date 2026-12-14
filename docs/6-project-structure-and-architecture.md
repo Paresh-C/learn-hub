@@ -25,3 +25,20 @@ src/
     hooks/
   pages/ or routes/
 ```
+
+### Example deciding where reading-list code belongs
+
+```text
+src/
+  app/reading-list/page.tsx
+  features/reading-list/
+    ReadingList.tsx
+    reading-filters.ts
+    reading-filters.test.ts
+    reading-api.ts
+  shared/ui/Button.tsx
+```
+
+The route renders the feature. `ReadingList.tsx` gets its data through `reading-api.ts` and uses `reading-filters.ts` to decide what to show. The feature can import the shared button. The button receives an `onClick` prop and has no reason to know what a saved article is.
+
+When a colleague asks where to add “Show unfinished,” start with the filter and its neighboring test. The browser layout and HTTP client can use the same domain rules without pulling each other into their tests.

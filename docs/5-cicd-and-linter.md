@@ -50,3 +50,21 @@ build:
 - Use **feature flags** (Unleash is built into GitLab, or GrowthBook/LaunchDarkly) to decouple deploy from release.
 - Automate releases and changelogs (semantic-release, Changesets) once commits follow Conventional Commits.
 - Make local setup one command (`pnpm install && pnpm dev`) and document it.
+
+### Example running the handbook tests in GitLab CI
+
+This starter goes in `.gitlab-ci.yml` in a GitLab project containing these examples. The runner needs a Docker executor or another executor that honors `image`. The examples use Node's built-in test runner and need no dependency installation.
+
+```yaml
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+
+verify-examples:
+  image: node:24
+  script:
+    - node --test codes/*/*.test.mts
+```
+
+Run the same command locally. In a practice branch, change one expected assertion, watch the job fail, then restore it. This gives the team a quick way to tell whether a red pipeline is actually catching errors. [GitLab workflow rules](https://docs.gitlab.com/ci/yaml/workflow/).
